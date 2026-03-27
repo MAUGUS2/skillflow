@@ -1,0 +1,19 @@
+{
+  "name": "@skillflow/mcp",
+  "version": "0.0.1",
+  "description": "MCP server for SkillFlow — AI agent skill management via Model Context Protocol.",
+  "keywords": ["mcp", "model-context-protocol", "agent-skills", "fluity", "skillflow"],
+  "author": "MAUGUS <maugus.gate@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MAUGUS2/skillflow",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://fluity.ai",
+  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

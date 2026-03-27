@@ -1,0 +1,18 @@
+{
+  "name": "skillflow",
+  "version": "0.0.1",
+  "description": "Skills flowing between your agents — MCP server + dashboard + sync for multi-agent skill management. By Fluity Agents.",
+  "keywords": ["agent-skills", "mcp", "claude", "codex", "antigravity", "cursor", "skill-management", "fluity"],
+  "author": "MAUGUS <maugus.gate@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MAUGUS2/skillflow"
+  },
+  "homepage": "https://fluity.ai",
+  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

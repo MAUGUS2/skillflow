@@ -1,0 +1,19 @@
+{
+  "name": "@skillflow/core",
+  "version": "0.0.1",
+  "description": "Core engine for SkillFlow — skill discovery, validation, sync across agents.",
+  "keywords": ["agent-skills", "mcp", "skill-management", "fluity", "skillflow"],
+  "author": "MAUGUS <maugus.gate@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MAUGUS2/skillflow",
+    "directory": "packages/core"
+  },
+  "homepage": "https://fluity.ai",
+  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

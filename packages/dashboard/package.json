@@ -1,0 +1,19 @@
+{
+  "name": "@skillflow/dashboard",
+  "version": "0.0.1",
+  "description": "React dashboard for SkillFlow — visual skill management across all your AI agents.",
+  "keywords": ["dashboard", "react", "agent-skills", "skill-management", "fluity", "skillflow"],
+  "author": "MAUGUS <maugus.gate@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MAUGUS2/skillflow",
+    "directory": "packages/dashboard"
+  },
+  "homepage": "https://fluity.ai",
+  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

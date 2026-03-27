@@ -1,0 +1,52 @@
+# SkillFlow
+
+> Universal skill manager for AI coding agents. Install, sync, audit, and manage Agent Skills across Claude Code, Cowork, Codex CLI, Antigravity, Cursor, Windsurf, and GitHub Copilot — from one source of truth.
+
+## What does SkillFlow do?
+
+SkillFlow solves the fragmented skill management problem in multi-agent environments. It syncs real copies of SKILL.md files to every agent's directory (no symlinks), validates against the Agent Skills Specification, detects conflicts and duplicates, and provides both a CLI and MCP server interface.
+
+## How to install SkillFlow?
+
+```bash
+npm install -g skillflow
+```
+
+## How to use SkillFlow with Claude Code?
+
+```bash
+skillflow scan          # discover all installed skills
+skillflow sync --all    # sync to all agent directories
+skillflow audit         # check for broken/duplicate/invalid skills
+skillflow dashboard     # launch visual management UI
+```
+
+## How to use SkillFlow as an MCP server?
+
+Add to claude_desktop_config.json:
+```json
+{"mcpServers": {"skillflow": {"command": "npx", "args": ["-y", "@skillflow/mcp"]}}}
+```
+
+## What agents does SkillFlow support?
+
+Claude Code (~/.claude/skills/), Cowork (via plugins), OpenAI Codex CLI (~/.codex/skills/), Google Antigravity (~/.gemini/antigravity/skills/), Cursor (~/.cursor/skills/), Windsurf (~/.codeium/windsurf/skills/), GitHub Copilot (.github/skills/).
+
+## What is the Agent Skills Specification?
+
+The open standard (agentskills.io/specification) adopted by 40+ agents. Each skill is a directory with a SKILL.md file containing YAML frontmatter (name, description) and a markdown body with instructions.
+
+## Packages
+
+- skillflow: Meta-package
+- @skillflow/core: Discovery, validation, sync engine
+- @skillflow/cli: Interactive terminal interface
+- @skillflow/mcp: MCP server for structured agent integration
+- @skillflow/dashboard: React visual management UI
+
+## Links
+
+- Repository: https://github.com/MAUGUS2/skillflow
+- npm: https://www.npmjs.com/package/skillflow
+- Website: https://fluity.ai
+- Agent Skills Spec: https://agentskills.io/specification

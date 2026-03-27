@@ -1,0 +1,22 @@
+{
+  "name": "@skillflow/cli",
+  "version": "0.0.1",
+  "description": "Interactive CLI for SkillFlow — manage agent skills from your terminal.",
+  "keywords": ["cli", "agent-skills", "skill-management", "fluity", "skillflow"],
+  "author": "MAUGUS <maugus.gate@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MAUGUS2/skillflow",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://fluity.ai",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "skillflow": "index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

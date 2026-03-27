@@ -1,0 +1,129 @@
+# SkillFlow — Complete Documentation
+
+> Universal skill manager for AI coding agents. By Fluity Agents.
+
+## Overview
+
+SkillFlow is a unified tool to install, sync, audit, and manage Agent Skills across every AI coding agent — from a single source of truth. It provides an MCP server for real-time agent integration, an interactive CLI for terminal workflows, and a React dashboard for visual management.
+
+## The Problem
+
+When you install 100+ skills via `npx @anthropic-ai/find-skills`, they land in `~/.agents/skills/` and create symlinks in `~/.claude/skills/`. This causes several issues:
+
+1. **Symlinks break in VMs** — Cowork runs in a sandboxed Linux VM that can't resolve cross-mount symlinks
+2. **No cross-agent sync** — Codex uses `~/.codex/skills/`, Cursor uses `~/.cursor/skills/`, etc.
+3. **No visibility** — No single tool shows what's installed, what's broken, what's duplicated
+4. **No validation** — Skills may have invalid SKILL.md frontmatter or missing required fields
+
+## Architecture
+
+SkillFlow operates in four layers:
+
+### @skillflow/core (Engine)
+- Skill discovery across all agent directories
+- SKILL.md validation against Agent Skills Specification
+- Sync engine: real file copies (not symlinks) to each agent's directory
+- Conflict detection: duplicate names, version mismatches, overwrite protection
+- Dependency resolution between skills
+
+### @skillflow/cli (Terminal Interface)
+- Interactive mode with guided workflows
+- Commands: scan, sync, audit, install, remove, search, dashboard
+- Context-efficient: ~200 tokens per command (vs 44,000+ for MCP schemas)
+- Uses progressive disclosure via --help flags
+
+### @skillflow/mcp (MCP Server)
+- Model Context Protocol server for structured agent integration
+- Tools: list_skills, install_skill, sync_skills, audit_skills, search_registry
+- OAuth support for enterprise multi-tenant environments
+- Structured JSON audit trails
+- Progressive disclosure: only loads tool schemas when requested
+
+### @skillflow/dashboard (React UI)
+- Visual skill inventory across all agents
+- Health monitoring: broken symlinks, invalid specs, sync status
+- One-click sync and install actions
+- Conflict resolution UI
+- Built with React + Vite + Tailwind CSS
+
+## Supported Agents and Directories
+
+| Agent | Directory | Sync Method |
+|-------|-----------|------------|
+| Claude Code | ~/.claude/skills/ | Direct copy |
+| Cowork | Plugin system | Plugin generation |
+| OpenAI Codex CLI | ~/.codex/skills/ | Direct copy |
+| Google Antigravity | ~/.gemini/antigravity/skills/ | Direct copy |
+| Cursor | ~/.cursor/skills/ | Direct copy |
+| Windsurf | ~/.codeium/windsurf/skills/ | Direct copy |
+| GitHub Copilot | .github/skills/ | Per-repo copy |
+
+## Agent Skills Specification Compliance
+
+SkillFlow validates all skills against the Agent Skills Specification (agentskills.io/specification):
+
+### Required Fields (SKILL.md frontmatter)
+- `name`: 1-64 characters, lowercase with hyphens
+- `description`: Human-readable summary
+
+### Optional Fields
+- `allowed-tools`: List of tools the skill may use
+- `license`: SPDX license identifier
+- `metadata`: Arbitrary key-value pairs
+- `compatibility`: Agent compatibility declarations
+
+### Body
+- Free-form markdown instructions
+- Recommended under 500 lines
+- Progressive disclosure: name+description at startup (~100 tokens), full body on activation
+
+## CLI Commands Reference
+
+```
+skillflow scan              Discover all installed skills across agents
+skillflow sync [--all]      Sync skills to specified or all agent directories
+skillflow audit             Validate skills against spec, find duplicates/conflicts
+skillflow install <name>    Install a skill from the registry
+skillflow remove <name>     Remove a skill from specified agents
+skillflow search <query>    Search the skills.sh registry
+skillflow dashboard         Launch the React management dashboard
+skillflow doctor            Diagnose common issues (broken symlinks, permissions)
+skillflow export            Export skill inventory as JSON
+skillflow --help            Show all available commands
+```
+
+## Installation
+
+```bash
+# Global install (recommended)
+npm install -g skillflow
+
+# Or use directly via npx
+npx skillflow scan
+
+# As MCP server
+# Add to claude_desktop_config.json:
+{"mcpServers": {"skillflow": {"command": "npx", "args": ["-y", "@skillflow/mcp"]}}}
+```
+
+## Tech Stack
+
+- TypeScript (strict mode)
+- MCP SDK (@modelcontextprotocol/sdk)
+- Zod (runtime validation)
+- Commander.js (CLI framework)
+- React 18 + Vite (dashboard)
+- Tailwind CSS (styling)
+- Agent Skills Specification (compliance target)
+
+## Links
+
+- Repository: https://github.com/MAUGUS2/skillflow
+- npm: https://www.npmjs.com/package/skillflow
+- Website: https://fluity.ai
+- Agent Skills Spec: https://agentskills.io/specification
+- ShellGate (sibling project): https://github.com/MAUGUS2/shellgate-mcp-server
+
+## License
+
+MIT
