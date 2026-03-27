@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MAUGUS2/skillflow/main/assets/skillflow-banner.png" alt="SkillFlow" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MAUGUS2/skillflow/main/assets/skillflow-banner.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MAUGUS2/skillflow/main/assets/skillflow-banner.svg" />
+    <img src="https://raw.githubusercontent.com/MAUGUS2/skillflow/main/assets/skillflow-banner.svg" alt="SkillFlow" width="720" />
+  </picture>
 </p>
 
 <h1 align="center">SkillFlow</h1>
